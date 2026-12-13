@@ -1,0 +1,631 @@
+/* WanderFlex Stylesheet */
+
+/* Color Variables */
+:root {
+  --bg-page: #FAF8F5;        /* Soft warm ivory */
+  --bg-card: #FFFFFF;        /* Pure white */
+  --teal-primary: #0D9488;   /* Deep Teal */
+  --teal-hover: #0F766E;     /* Darker Teal for hover */
+  --coral: #F97316;          /* Warm Coral / Orange */
+  --amber: #F59E0B;          /* Golden Amber */
+  --purple: #7C3AED;         /* Featured badge */
+  --emerald: #10B981;        /* Top Rated badge */
+  --pink: #EC4899;           /* New badge */
+  --heading-color: #1E293B;  /* Deep Slate */
+  --text-color: #475569;     /* Muted Gray */
+  --border-color: #E2E8F0;   /* Light border */
+  --red-badge: #EF4444;      /* Notification counter */
+}
+
+/* Basic Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-color);
+  line-height: 1.6;
+  /* Space at the top so the fixed header does not cover content */
+  padding-top: 38px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+/* Fixed Top Header */
+.top-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  z-index: 1000;
+  background-color: var(--heading-color);
+  color: #FFFFFF;
+  font-size: 13px;
+  /* Flexbox centers the banner text horizontally and vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.banner-tag {
+  background-color: var(--coral);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+/* Sticky Navbar */
+.navbar {
+  position: sticky;
+  top: 38px;
+  z-index: 900;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(30, 41, 59, 0.06);
+}
+
+.nav-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  /* Flexbox places logo on the left, links in the middle, actions on the right */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--heading-color);
+}
+
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  background-color: var(--teal-primary);
+  color: #FFFFFF;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-item {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.nav-item:hover {
+  background-color: var(--bg-page);
+  color: var(--teal-primary);
+}
+
+/* Dropdown Menu: parent is position: relative, menu is position: absolute */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 200px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(30, 41, 59, 0.12);
+  padding: 8px;
+  display: none;
+}
+
+/* Show the dropdown list when hovering over .dropdown */
+.dropdown:hover .dropdown-list {
+  display: block;
+}
+
+.dropdown-link {
+  display: block;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--text-color);
+  border-radius: 8px;
+}
+
+.dropdown-link:hover {
+  background-color: var(--bg-page);
+  color: var(--teal-primary);
+}
+
+/* Notification Bell + Red Counter Badge */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bell-box {
+  /* position: relative lets us place .bell-count in the corner */
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background-color: var(--bg-page);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--heading-color);
+}
+
+.bell-count {
+  /* position: absolute pins the red circle to the top-right of .bell-box */
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--red-badge);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 50%;
+  border: 2px solid var(--bg-card);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-btn {
+  background-color: var(--teal-primary);
+  color: #FFFFFF;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.nav-btn:hover {
+  background-color: var(--teal-hover);
+}
+
+/* Hero Section */
+.hero {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 28px;
+  text-align: center;
+}
+
+.hero-tag {
+  display: inline-block;
+  background-color: #FEF3C7;
+  color: #B45309;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: var(--heading-color);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 16px;
+  color: var(--text-color);
+}
+
+/* Travel Card Gallery (Flexbox) */
+.gallery-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 24px 70px;
+}
+
+.section-title {
+  font-size: 24px;
+  color: var(--heading-color);
+  margin-bottom: 6px;
+}
+
+.section-subtitle {
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.card-container {
+  /* Core Flexbox layout */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.travel-card {
+  /* Each card is ~340px wide and grows/shrinks cleanly */
+  flex: 1 1 320px;
+  max-width: 368px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(30, 41, 59, 0.08);
+  overflow: hidden;
+  /* Flexbox column keeps card buttons aligned at the bottom */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Card Image Wrapper (position: relative) */
+.card-image-box {
+  /* Parent uses position: relative so badges and overlay stay inside the image */
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background-color: #E2E8F0;
+}
+
+.card-image-box img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.travel-card:hover .card-image-box img {
+  transform: scale(1.06);
+}
+
+/* Corner Badge (position: absolute) */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+.badge-featured {
+  background-color: var(--purple);
+}
+
+.badge-top-rated {
+  background-color: var(--emerald);
+}
+
+.badge-trending {
+  background-color: var(--coral);
+}
+
+.badge-new {
+  background-color: var(--pink);
+}
+
+/* Rating Pill in top-right corner (position: absolute) */
+.rating-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--amber);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* Hover Caption Overlay (position: absolute) */
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 16px 12px;
+  background: linear-gradient(to top, rgba(30, 41, 59, 0.85), transparent);
+  color: #FFFFFF;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.travel-card:hover .image-overlay {
+  opacity: 1;
+}
+
+/* Card Text & Buttons */
+.card-content {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-location {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 19px;
+  color: var(--heading-color);
+  margin-bottom: 8px;
+}
+
+.card-text {
+  font-size: 14px;
+  color: var(--text-color);
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.btn-details {
+  background-color: var(--teal-primary);
+  color: #FFFFFF;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.btn-details:hover {
+  background-color: var(--teal-hover);
+}
+
+.btn-wishlist {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-page);
+  color: var(--coral);
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-wishlist:hover {
+  border-color: var(--coral);
+  background-color: #FFF7ED;
+}
+
+/* Hover Tooltips */
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--heading-color);
+  color: #FFFFFF;
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+}
+
+/* Trip Detail Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2000;
+  background-color: rgba(30, 41, 59, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* :target activates when clicking a link like href="#modal-1" */
+.modal:target {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--bg-card);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.modal-box img {
+  height: 230px;
+  object-fit: cover;
+}
+
+.modal-close-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  background-color: rgba(30, 41, 59, 0.8);
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 22px;
+}
+
+.modal-body h2 {
+  color: var(--heading-color);
+  margin-bottom: 10px;
+}
+
+.modal-body p {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.modal-tag {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  color: var(--heading-color);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-close {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--heading-color);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.btn-close:hover {
+  background-color: var(--bg-page);
+}
+
+/* Floating Back to Top Button */
+.fab-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 950;
+  width: 50px;
+  height: 50px;
+  background-color: var(--coral);
+  color: #FFFFFF;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fab-top:hover {
+  background-color: var(--amber);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  padding: 22px;
+  font-size: 14px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+  .nav-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .nav-menu {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-btn {
+    display: none;
+  }
+
+  .travel-card {
+    flex: 1 1 100%;
+  }
+}

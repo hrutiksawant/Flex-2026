@@ -1,11 +1,383 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderFlex - Travel Destinations</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-    
+<body id="top">
+  <!-- Hidden target used by modal Close buttons -->
+  <span id="close"></span>
+
+  <!-- Fixed Top Announcement -->
+  <div class="top-banner">
+    <span class="banner-tag">Summer Deals</span>
+    <span>Save up to 20% on early coastal &amp; mountain bookings</span>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="nav-wrapper">
+      <a href="#top" class="logo">
+        <span class="logo-icon">W</span>
+        <span>WanderFlex</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#gallery" class="nav-item">Destinations</a>
+
+        <!-- Dropdown Menu (position: relative + position: absolute) -->
+        <div class="dropdown">
+          <a href="#gallery" class="nav-item">Collections &#9662;</a>
+          <ul class="dropdown-list">
+            <li><a href="#gallery" class="dropdown-link">Coastal Escapes</a></li>
+            <li><a href="#gallery" class="dropdown-link">Mountain Peaks</a></li>
+            <li><a href="#gallery" class="dropdown-link">Cultural Trails</a></li>
+          </ul>
+        </div>
+
+        <a href="#modal-1" class="nav-item">Featured</a>
+      </nav>
+
+      <div class="nav-right">
+        <!-- Notification Bell with Red Counter Badge (position: relative + position: absolute) -->
+        <a href="#gallery" class="bell-box tooltip" data-tooltip="3 New Travel Alerts" aria-label="Notifications">
+          &#128276;
+          <span class="bell-count">3</span>
+        </a>
+        <a href="#gallery" class="nav-btn">Explore</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <span class="hero-tag">2026 Travel Guide</span>
+      <h1>Explore Handpicked Travel Destinations</h1>
+      <p>Discover iconic beaches, alpine trails, and historic cities around the world.</p>
+    </section>
+
+    <!-- Travel Gallery -->
+    <section id="gallery" class="gallery-section">
+      <h2 class="section-title">Popular Destinations</h2>
+      <p class="section-subtitle">Browse our favorite spots and click View Details to check trip highlights.</p>
+
+      <div class="card-container">
+        <!-- Card 1 -->
+        <article class="travel-card">
+          <div class="card-image-box">
+            <img src="assets/photo-1570077188670-e3a8d69ac5ff.avif" alt="Santorini, Greece" loading="lazy" />
+            <span class="badge badge-featured">Featured</span>
+            <span class="rating-pill">&#9733; 4.9</span>
+            <div class="image-overlay">Aegean sunsets &amp; cliffside villages</div>
+          </div>
+          <div class="card-content">
+            <span class="card-location">Greece &bull; Mediterranean</span>
+            <h3 class="card-title">Santorini Caldera</h3>
+            <p class="card-text">Iconic blue-domed chapels, terraced cliff paths, and panoramic ocean views in Oia.</p>
+            <div class="card-footer">
+              <a href="#modal-1" class="btn-details tooltip" data-tooltip="View Details">View Details</a>
+              <a href="#modal-1" class="btn-wishlist tooltip" data-tooltip="Save to Wishlist" aria-label="Save to Wishlist">&#9825;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="travel-card">
+          <div class="card-image-box">
+            <img src="assets/photo-1493976040374-85c8e12f0c0e.avif" alt="Kyoto, Japan" loading="lazy" />
+            <span class="badge badge-top-rated">Top Rated</span>
+            <span class="rating-pill">&#9733; 4.9</span>
+            <div class="image-overlay">Historic temples &amp; cherry blossoms</div>
+          </div>
+          <div class="card-content">
+            <span class="card-location">Japan &bull; East Asia</span>
+            <h3 class="card-title">Kyoto Heritage Trail</h3>
+            <p class="card-text">Walk through vermilion torii gates, serene zen gardens, and lantern-lit wooden streets.</p>
+            <div class="card-footer">
+              <a href="#modal-2" class="btn-details tooltip" data-tooltip="View Details">View Details</a>
+              <a href="#modal-2" class="btn-wishlist tooltip" data-tooltip="Save to Wishlist" aria-label="Save to Wishlist">&#9825;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="travel-card">
+          <div class="card-image-box">
+            <img src="assets/photo-1506905925346-21bda4d32df4.avif" alt="Swiss Alps" loading="lazy" />
+            <span class="badge badge-trending">Trending</span>
+            <span class="rating-pill">&#9733; 4.8</span>
+            <div class="image-overlay">Glacier ridges &amp; scenic mountain rail</div>
+          </div>
+          <div class="card-content">
+            <span class="card-location">Switzerland &bull; Europe</span>
+            <h3 class="card-title">Swiss Alpine Ridges</h3>
+            <p class="card-text">High-altitude mountain trails, panoramic cogwheel trains, and turquoise glacial valleys.</p>
+            <div class="card-footer">
+              <a href="#modal-3" class="btn-details tooltip" data-tooltip="View Details">View Details</a>
+              <a href="#modal-3" class="btn-wishlist tooltip" data-tooltip="Save to Wishlist" aria-label="Save to Wishlist">&#9825;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="travel-card">
+          <div class="card-image-box">
+            <img src="assets/photo-1533105079780-92b9be482077.avif" alt="Amalfi Coast, Italy" loading="lazy" />
+            <span class="badge badge-new">New</span>
+            <span class="rating-pill">&#9733; 4.8</span>
+            <div class="image-overlay">Lemon groves above the Tyrrhenian Sea</div>
+          </div>
+          <div class="card-content">
+            <span class="card-location">Italy &bull; Mediterranean</span>
+            <h3 class="card-title">Amalfi Coastline</h3>
+            <p class="card-text">Pastel hillside towns, winding coastal terraces, and crystal-clear coves in Positano.</p>
+            <div class="card-footer">
+              <a href="#modal-4" class="btn-details tooltip" data-tooltip="View Details">View Details</a>
+              <a href="#modal-4" class="btn-wishlist tooltip" data-tooltip="Save to Wishlist" aria-label="Save to Wishlist">&#9825;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="travel-card">
+          <div class="card-image-box">
+            <img src="assets/photo-1503614472-8c93d56e92ce.avif" alt="Banff Moraine Lake, Canada" loading="lazy" />
+            <span class="badge badge-top-rated">Top Rated</span>
+            <span class="rating-pill">&#9733; 4.9</span>
+            <div class="image-overlay">Emerald glacial lakes &amp; pine forests</div>
+          </div>
+          <div class="card-content">
+            <span class="card-location">Canada &bull; North America</span>
+            <h3 class="card-title">Banff Moraine Lake</h3>
+            <p class="card-text">Mirror-like alpine waters surrounded by the Valley of the Ten Peaks in the Rockies.</p>
+            <div class="card-footer">
+              <a href="#modal-5" class="btn-details tooltip" data-tooltip="View Details">View Details</a>
+              <a href="#modal-5" class="btn-wishlist tooltip" data-tooltip="Save to Wishlist" aria-label="Save to Wishlist">&#9825;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="travel-card">
+          <div class="card-image-box">
+            <img src="assets/photo-1537996194471-e657df975ab4.avif" alt="Ubud Rice Terraces, Bali" loading="lazy" />
+            <span class="badge badge-trending">Trending</span>
+            <span class="rating-pill">&#9733; 4.7</span>
+            <div class="image-overlay">Emerald rice terraces &amp; jungle retreats</div>
+          </div>
+          <div class="card-content">
+            <span class="card-location">Indonesia &bull; Southeast Asia</span>
+            <h3 class="card-title">Ubud Rice Terraces</h3>
+            <p class="card-text">Misty tropical mornings, carved stone temples, and cascading green hillsides in Bali.</p>
+            <div class="card-footer">
+              <a href="#modal-6" class="btn-details tooltip" data-tooltip="View Details">View Details</a>
+              <a href="#modal-6" class="btn-wishlist tooltip" data-tooltip="Save to Wishlist" aria-label="Save to Wishlist">&#9825;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="travel-card">
+          <div class="card-image-box">
+            <img src="assets/photo-1531366936337-7c912a4589a7.avif" alt="Northern Lights, Iceland" loading="lazy" />
+            <span class="badge badge-new">New</span>
+            <span class="rating-pill">&#9733; 4.9</span>
+            <div class="image-overlay">Aurora skies &amp; geothermal lagoons</div>
+          </div>
+          <div class="card-content">
+            <span class="card-location">Iceland &bull; Nordic</span>
+            <h3 class="card-title">Arctic Aurora Skies</h3>
+            <p class="card-text">Witness dancing green Northern Lights above geothermal lagoons and dramatic fjords.</p>
+            <div class="card-footer">
+              <a href="#modal-7" class="btn-details tooltip" data-tooltip="View Details">View Details</a>
+              <a href="#modal-7" class="btn-wishlist tooltip" data-tooltip="Save to Wishlist" aria-label="Save to Wishlist">&#9825;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="travel-card">
+          <div class="card-image-box">
+            <img src="assets/photo-1526392060635-9d6019884377.avif" alt="Machu Picchu, Peru" loading="lazy" />
+            <span class="badge badge-featured">Featured</span>
+            <span class="rating-pill">&#9733; 4.9</span>
+            <div class="image-overlay">Cloud-forest citadel in the Peruvian Andes</div>
+          </div>
+          <div class="card-content">
+            <span class="card-location">Peru &bull; South America</span>
+            <h3 class="card-title">Machu Picchu Citadel</h3>
+            <p class="card-text">Sunrise mist drifting over ancient Incan stone terraces perched above the Urubamba River.</p>
+            <div class="card-footer">
+              <a href="#modal-8" class="btn-details tooltip" data-tooltip="View Details">View Details</a>
+              <a href="#modal-8" class="btn-wishlist tooltip" data-tooltip="Save to Wishlist" aria-label="Save to Wishlist">&#9825;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Trip Detail Modals -->
+  <div id="modal-1" class="modal">
+    <div class="modal-box">
+      <img src="assets/photo-1570077188670-e3a8d69ac5ff.avif" alt="Santorini Caldera" />
+      <a href="#close" class="modal-close-icon" aria-label="Close">&times;</a>
+      <div class="modal-body">
+        <h2>Santorini Caldera, Greece</h2>
+        <p>Explore cliffside whitewashed villages, volcanic black-sand beaches, and sunset sailing tours across the Aegean caldera.</p>
+        <div class="modal-tags">
+          <span class="modal-tag">5 Days / 4 Nights</span>
+          <span class="modal-tag">Best: May - Oct</span>
+          <span class="modal-tag">Rating: 4.9 &#9733;</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#close" class="btn-close">Close</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-2" class="modal">
+    <div class="modal-box">
+      <img src="assets/photo-1493976040374-85c8e12f0c0e.avif" alt="Kyoto Heritage Trail" />
+      <a href="#close" class="modal-close-icon" aria-label="Close">&times;</a>
+      <div class="modal-body">
+        <h2>Kyoto Heritage Trail, Japan</h2>
+        <p>Discover centuries-old wooden pagodas, Arashiyama's towering bamboo forest, and traditional matcha tea ceremonies.</p>
+        <div class="modal-tags">
+          <span class="modal-tag">7 Days / 6 Nights</span>
+          <span class="modal-tag">Best: Mar - May</span>
+          <span class="modal-tag">Rating: 4.9 &#9733;</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#close" class="btn-close">Close</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-3" class="modal">
+    <div class="modal-box">
+      <img src="assets/photo-1506905925346-21bda4d32df4.avif" alt="Swiss Alpine Ridges" />
+      <a href="#close" class="modal-close-icon" aria-label="Close">&times;</a>
+      <div class="modal-body">
+        <h2>Swiss Alpine Ridges, Switzerland</h2>
+        <p>Ride scenic mountain railways through snow-dusted peaks, hike wildflower meadows, and unwind in cozy timber chalets.</p>
+        <div class="modal-tags">
+          <span class="modal-tag">6 Days / 5 Nights</span>
+          <span class="modal-tag">Best: Jun - Sep</span>
+          <span class="modal-tag">Rating: 4.8 &#9733;</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#close" class="btn-close">Close</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-4" class="modal">
+    <div class="modal-box">
+      <img src="assets/photo-1533105079780-92b9be482077.avif" alt="Amalfi Coastline" />
+      <a href="#close" class="modal-close-icon" aria-label="Close">&times;</a>
+      <div class="modal-body">
+        <h2>Amalfi Coastline, Italy</h2>
+        <p>Cruise along dramatic limestone cliffs between Positano and Ravello, savoring fresh seafood and terraced lemon groves.</p>
+        <div class="modal-tags">
+          <span class="modal-tag">5 Days / 4 Nights</span>
+          <span class="modal-tag">Best: May - Sep</span>
+          <span class="modal-tag">Rating: 4.8 &#9733;</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#close" class="btn-close">Close</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-5" class="modal">
+    <div class="modal-box">
+      <img src="assets/photo-1503614472-8c93d56e92ce.avif" alt="Banff Moraine Lake" />
+      <a href="#close" class="modal-close-icon" aria-label="Close">&times;</a>
+      <div class="modal-body">
+        <h2>Banff Moraine Lake, Canada</h2>
+        <p>Paddle across vivid turquoise glacial waters and hike panoramic ridge trails in the heart of Banff National Park.</p>
+        <div class="modal-tags">
+          <span class="modal-tag">4 Days / 3 Nights</span>
+          <span class="modal-tag">Best: Jul - Sep</span>
+          <span class="modal-tag">Rating: 4.9 &#9733;</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#close" class="btn-close">Close</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-6" class="modal">
+    <div class="modal-box">
+      <img src="assets/photo-1537996194471-e657df975ab4.avif" alt="Ubud Rice Terraces" />
+      <a href="#close" class="modal-close-icon" aria-label="Close">&times;</a>
+      <div class="modal-body">
+        <h2>Ubud Rice Terraces, Indonesia</h2>
+        <p>Walk the Tegallalang emerald terraces at sunrise, visit sacred water temples, and relax in tranquil rainforest villas.</p>
+        <div class="modal-tags">
+          <span class="modal-tag">6 Days / 5 Nights</span>
+          <span class="modal-tag">Best: Apr - Oct</span>
+          <span class="modal-tag">Rating: 4.7 &#9733;</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#close" class="btn-close">Close</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-7" class="modal">
+    <div class="modal-box">
+      <img src="assets/photo-1531366936337-7c912a4589a7.avif" alt="Arctic Aurora Skies" />
+      <a href="#close" class="modal-close-icon" aria-label="Close">&times;</a>
+      <div class="modal-body">
+        <h2>Arctic Aurora Skies, Iceland</h2>
+        <p>Chase the Northern Lights across volcanic plains, soak in mineral-rich hot springs, and explore ice caves.</p>
+        <div class="modal-tags">
+          <span class="modal-tag">5 Days / 4 Nights</span>
+          <span class="modal-tag">Best: Oct - Mar</span>
+          <span class="modal-tag">Rating: 4.9 &#9733;</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#close" class="btn-close">Close</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-8" class="modal">
+    <div class="modal-box">
+      <img src="assets/photo-1526392060635-9d6019884377.avif" alt="Machu Picchu Citadel" />
+      <a href="#close" class="modal-close-icon" aria-label="Close">&times;</a>
+      <div class="modal-body">
+        <h2>Machu Picchu Citadel, Peru</h2>
+        <p>Journey through the Sacred Valley to witness the 15th-century Incan citadel framed by mist-covered Andean peaks.</p>
+        <div class="modal-tags">
+          <span class="modal-tag">6 Days / 5 Nights</span>
+          <span class="modal-tag">Best: May - Sep</span>
+          <span class="modal-tag">Rating: 4.9 &#9733;</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#close" class="btn-close">Close</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <a href="#top" class="fab-top tooltip" data-tooltip="Back to Top" aria-label="Back to Top">&uarr;</a>
+
+  <footer class="footer">
+    &copy; 2026 WanderFlex Travel Guide. All rights reserved.
+  </footer>
 </body>
 </html>
